@@ -20,13 +20,13 @@ pipeline {
                 withCredentials([usernamePassword(
                     credentialsId: 'dockerhub-credentials',
                     usernameVariable: 'DOCKER_USERNAME',
-                    passwordVariable: 'DOCKER_TOKEN'
+                    passwordVariable: 'DOCKER_PASS'
                 )]) {
                     sh '''
-                        echo "$DOCKER_TOKEN" | docker login \
+                        echo "$DOCKER_PASS" | docker login \
                           -u "$DOCKER_USERNAME" --password-stdin
 
-                        docker push $DOCKER_USER/$IMAGE_NAME:$BUILD_NUMBER
+                        docker push faseela127/jenkins-k8s-demo:1 
                     '''
                 }
             }
